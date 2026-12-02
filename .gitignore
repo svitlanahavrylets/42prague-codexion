@@ -1,0 +1,25 @@
+# Build output
+obj/
+*.o
+*.d
+codexion
+test_heap
+
+# Debug / tooling
+*.dSYM/
+vgcore.*
+.vscode/
+*:Zone.Identifier
+
+# Local learning exercises
+sandbox/
+
+# AI Assistant configs
+AGENTS.md
+CLAUDE.md
+.claude/
+.codex/
+.copilot/
+
+# Local subject reference (generated from en.subject.pdf)
+docs/
