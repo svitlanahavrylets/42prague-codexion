@@ -6,12 +6,16 @@
 /*   By: shavryle <shavryle@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 23:34:07 by shavryle          #+#    #+#             */
-/*   Updated: 2026/12/01 23:51:24 by shavryle         ###   ########.fr       */
+/*   Updated: 2026/12/03 12:42:03 by shavryle         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef CODEXION_H
 # define CODEXION_H
+
+# include <stdio.h>
+# include <string.h>
+# include <limits.h>
 
 typedef enum e_sched
 {
@@ -31,7 +35,7 @@ typedef struct s_config
 	t_sched	scheduler;
 }	t_config;
 
-int parse_args(int argc, char **argv, t_config *cfg);
+int	parse_args(int argc, char **argv, t_config *cfg);
+int	ft_isdigit(int c);
 
 #endif
-

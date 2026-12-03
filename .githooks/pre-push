@@ -1,0 +1,9 @@
+#!/bin/sh
+# Runs before every `git push`. A non-zero exit cancels the push.
+
+echo "pre-push: running make test..."
+if ! make -s test; then
+	echo "pre-push: tests FAILED, push cancelled." >&2
+	exit 1
+fi
+echo "pre-push: all tests passed."
