@@ -6,7 +6,7 @@
 /*   By: shavryle <shavryle@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 23:34:07 by shavryle          #+#    #+#             */
-/*   Updated: 2026/12/03 12:42:03 by shavryle         ###   ########.fr       */
+/*   Updated: 2026/12/03 15:31:18 by shavryle         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,5 +37,6 @@ typedef struct s_config
 
 int	parse_args(int argc, char **argv, t_config *cfg);
 int	ft_isdigit(int c);
+int	print_error(const char *reason);
 
 #endif

@@ -37,6 +37,8 @@ expect err 5 800 200 200 200 3 10 fifox
 expect err 5 800 200 200 200 3 10 ""
 expect err 5 800 200 200 200 3 10
 expect err 5 800 200 200 200 3 10 fifo extra
+expect err 0 800 200 200 200 3 10 fifo
+expect ok  5 0 0 0 0 0 0 fifo
 
 echo "== unit tests"
 for t in "$@"; do

@@ -6,7 +6,7 @@
 /*   By: shavryle <shavryle@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 23:19:15 by shavryle          #+#    #+#             */
-/*   Updated: 2026/12/03 12:51:00 by shavryle         ###   ########.fr       */
+/*   Updated: 2026/12/03 15:39:29 by shavryle         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,8 +49,10 @@ static int	parse_scheduler(const char *str, t_sched *out)
 	return (1);
 }
 
-static int	print_usage(void)
+static int	print_usage(const char *reason)
 {
+	if (reason != NULL)
+		print_error(reason);
 	fprintf(stderr, "Usage: ./codexion number_of_coders time_to_burnout "
 		"time_to_compile time_to_debug time_to_refactor "
 		"number_of_compiles_required dongle_cooldown fifo|edf\n");
@@ -63,14 +65,17 @@ int	parse_args(int argc, char **argv, t_config *cfg)
 	int		i;
 
 	if (argc != 9)
-		return (print_usage());
+		return (print_usage("expected 8 arguments"));
 	i = 0;
 	while (i < 7)
 	{
 		if (strict_atoi(argv[i + 1], &values[i]) != 0)
-			return (print_usage());
+			return (print_usage("arguments 1-7 must be integers "
+					"from 0 to 2147483647"));
 		i++;
 	}
+	if (values[0] == 0)
+		return (print_usage("number_of_coders must be at least 1"));
 	cfg->number_of_coders = values[0];
 	cfg->time_to_burnout = values[1];
 	cfg->time_to_compile = values[2];
@@ -79,6 +84,6 @@ int	parse_args(int argc, char **argv, t_config *cfg)
 	cfg->number_of_compiles_required = values[5];
 	cfg->dongle_cooldown = values[6];
 	if (parse_scheduler(argv[8], &cfg->scheduler) != 0)
-		return (print_usage());
+		return (print_usage("scheduler must be 'fifo' or 'edf'"));
 	return (0);
 }
