@@ -6,7 +6,7 @@
 /*   By: shavryle <shavryle@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 23:19:26 by shavryle          #+#    #+#             */
-/*   Updated: 2026/12/03 14:04:14 by shavryle         ###   ########.fr       */
+/*   Updated: 2026/12/03 18:09:00 by shavryle         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,9 +31,16 @@ static void	print_config(const t_config *cfg)
 int	main(int argc, char **argv)
 {
 	t_config	cfg;
+	long		start;
 
 	if (parse_args(argc, argv, &cfg) != 0)
 		return (1);
 	print_config(&cfg);
+	start = get_time_ms();
+	precise_sleep(200);
+	printf("precise_sleep(200): %ld ms\n", elapsed_ms(start));
+	start = get_time_ms();
+	usleep(200 * 1000);
+	printf("usleep(200000):     %ld ms\n", elapsed_ms(start));
 	return (0);
 }

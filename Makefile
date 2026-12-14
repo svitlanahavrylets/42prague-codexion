@@ -11,7 +11,9 @@ HEADER		= includes/codexion.h
 SRCS		= $(SRC_DIR)/main.c \
 			$(SRC_DIR)/parsers/parser_args.c \
 			$(SRC_DIR)/utils/ft_isdigit.c \
-			$(SRC_DIR)/utils/print_error.c
+			$(SRC_DIR)/utils/print_error.c \
+			$(SRC_DIR)/time/time.c
+
 
 
 OBJS		= $(SRCS:$(SRC_DIR)/%.c=$(OBJ_DIR)/%.o)

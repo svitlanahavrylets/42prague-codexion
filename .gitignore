@@ -4,6 +4,7 @@ obj/
 *.d
 codexion
 test_heap
+time_test
 
 # Debug / tooling
 *.dSYM/
