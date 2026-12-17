@@ -19,7 +19,8 @@ SRCS		= $(SRC_DIR)/main.c \
 OBJS		= $(SRCS:$(SRC_DIR)/%.c=$(OBJ_DIR)/%.o)
 
 TEST_DIR	= tests
-UNIT_SRCS	= $(TEST_DIR)/unit/test_isdigit.c
+UNIT_SRCS	= $(TEST_DIR)/unit/test_isdigit.c \
+			$(TEST_DIR)/unit/test_time.c
 UNIT_BINS	= $(UNIT_SRCS:$(TEST_DIR)/unit/%.c=$(OBJ_DIR)/tests/%)
 LIB_OBJS	= $(filter-out $(OBJ_DIR)/main.o, $(OBJS))
 
