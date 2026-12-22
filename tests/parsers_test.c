@@ -6,7 +6,7 @@
 /*   By: shavryle <shavryle@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 12:40:12 by shavryle          #+#    #+#             */
-/*   Updated: 2026/12/03 12:41:05 by shavryle         ###   ########.fr       */
+/*   Updated: 2026/12/22 23:49:42 by shavryle         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,8 +79,6 @@
 
 	// status = strict_atoi("2147483648", &out);
 	// printf("\"2147483648\"         -> status=%d out=%ld\n", status, out);
-
-
 
 // 	status2 = parse_scheduler("fifo", &out2);
 // 	printf("\"FIFO\"         -> status2=%d\n", status2);

@@ -12,7 +12,10 @@ SRCS		= $(SRC_DIR)/main.c \
 			$(SRC_DIR)/parsers/parser_args.c \
 			$(SRC_DIR)/utils/ft_isdigit.c \
 			$(SRC_DIR)/utils/print_error.c \
-			$(SRC_DIR)/time/time.c
+			$(SRC_DIR)/time/time.c \
+			$(SRC_DIR)/log/log.c \
+			$(SRC_DIR)/coder/coder.c \
+			$(SRC_DIR)/init/init.c
 
 
 

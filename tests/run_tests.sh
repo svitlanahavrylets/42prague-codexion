@@ -24,7 +24,7 @@ expect() {
 echo "== argument parsing"
 expect ok  5 800 200 200 200 3 10 fifo
 expect ok  5 800 200 200 200 3 10 edf
-expect ok  2147483647 800 200 200 200 3 10 fifo
+expect ok  5 2147483647 0 0 0 1 0 fifo
 expect err -5 800 200 200 200 3 10 fifo
 expect err abc 800 200 200 200 3 10 fifo
 expect err 12abc 800 200 200 200 3 10 fifo

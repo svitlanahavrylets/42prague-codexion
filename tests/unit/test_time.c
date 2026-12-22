@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   test_time.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: shavryle <shavryle@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/22 23:50:28 by shavryle          #+#    #+#             */
+/*   Updated: 2026/12/22 23:51:20 by shavryle         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "codexion.h"
 
 static int	check(int ok, const char *name)
@@ -14,10 +26,8 @@ static int	test_monotonic(void)
 
 	a = get_time_ms();
 	b = get_time_ms();
-
 	return (check(b >= a, "time never goes back"));
 }
-
 
 static int	test_sleep(long ms, long min, long max, const char *name)
 {
@@ -36,6 +46,7 @@ static int	test_no_drift(void)
 {
 	long	start;
 	int		i;
+	long	took;
 
 	start = get_time_ms();
 	i = 0;
@@ -44,7 +55,8 @@ static int	test_no_drift(void)
 		precise_sleep(50);
 		i++;
 	}
-	return (check(elapsed_ms(start), "5 x 50 ms without drift"));
+	took = elapsed_ms(start);
+	return (check(took >= 250 && took <= 252, "5 x 50 ms without drift"));
 }
 
 int	main(void)
